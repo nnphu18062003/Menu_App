@@ -1,0 +1,40 @@
+<resources>
+    <string name="app_name">Menu App</string>
+    <string name="menu1">TAMARIND SHRIMP</string>
+    <string name="menu2">BEEF SALAD WITH SPROUTS</string>
+    <string name="menu3">THAI HOT POT</string>
+    <string name="menu4">LONGAN LOTUS SEED TEA</string>
+    <string name="menu5">LOTUS ROOT SPRING ROLLS</string>
+    <string name="menu6">BRAISED PORK HOCK IN FAUX-DOG STYLE</string>
+    <string name="menu7">STEAMED FISH WITH COCONUT MILK</string>
+    <string name="menu8">GRILLED LEMONGRASS BEEF SKEWERS</string>
+    <string name="menu9">ROYAL PEACOCK AND PHOENIX APPETIZERS</string>
+    <string name="menu10">POMELO SALAD WITH SHRIMP AND MEAT</string>
+    <string name="menu11">STUFFED APPLE SNAILS WITH MINCED PORK</string>
+
+    <string name="description1">Crispy golden shrimp coated in a tangy tamarind sauce with a hint of garlic and chili.</string>
+    <string name="description2">Tender slices of beef tossed with bean sprouts, onions, and fresh herbs in a light fish sauce dressing.</string>
+    <string name="description3">A bold and aromatic Thai-style hot pot featuring a spicy and sour broth infused with lemongrass, kaffir lime leaves, and chili.</string>
+    <string name="description4">A delicate herbal tea made from lotus seeds and dried longans simmered with rock sugar.</string>
+    <string name="description5">A rich and flavorful Vietnamese dish where pork hock is slow-braised with galangal, turmeric, fermented rice, and shrimp paste.</string>
+    <string name="description6">Fresh snakehead fish gently steamed with coconut milk, lemongrass, and chili.</string>
+    <string name="description7">A rustic Southern specialty featuring marinated beef skewers wrapped in aromatic wild leaves and grilled over charcoal.</string>
+    <string name="description8">Tender marinated beef skewered on fragrant lemongrass stalks and grilled until perfectly golden.</string>
+    <string name="description9">A royal culinary masterpiece from Huế, symbolizing elegance and prosperity.</string>
+    <string name="description10">A refreshing Vietnamese salad blending juicy pomelo, shrimp, and pork in a light sweet-and-sour fish sauce dressing.</string>
+    <string name="description11">Fresh apple snails stuffed with minced pork and lemongrass, then steamed to perfection and served with spicy ginger fish sauce.</string>
+
+    <string name="price1">Price: 149,000 VNĐ/Per Serving </string>
+    <string name="price2">Price: 89,000 VNĐ/Per Serving</string>
+    <string name="price3">Price: 269,000 VNĐ/Per Serving</string>
+    <string name="price4">Price: 49,000 VNĐ/Per Serving</string>
+    <string name="price5">Price: 39,000 VNĐ/Per Serving</string>
+    <string name="price6">Price: 199,000 VNĐ/Per Serving</string>
+    <string name="price7">Price: 359,000 VNĐ/Per Kilogram</string>
+    <string name="price8">Price: 249,000 VNĐ/Per Serving</string>
+    <string name="price9">Price: 179,000 VNĐ/Per Serving</string>
+    <string name="price10">Price: 99,000 VNĐ/Per Serving</string>
+    <string name="price11">Price: 79,000 VNĐ/Per Serving</string>
+
+
+</resources>
