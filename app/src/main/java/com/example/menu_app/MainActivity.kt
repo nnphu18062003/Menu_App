@@ -1,43 +1,38 @@
 package com.example.menu_app
 
+import android.content.Context
 import android.os.Bundle
+import androidx.compose.foundation.layout.padding
 import androidx.activity.ComponentActivity
 import androidx.activity.compose.setContent
-import androidx.activity.enableEdgeToEdge
-import androidx.compose.foundation.Image
-import androidx.compose.foundation.layout.Column
-import androidx.compose.foundation.layout.fillMaxSize
-import androidx.compose.foundation.layout.fillMaxWidth
-import androidx.compose.foundation.layout.height
-import androidx.compose.foundation.layout.padding
-import androidx.compose.foundation.lazy.LazyColumn
-import androidx.compose.foundation.lazy.items
-import androidx.compose.material3.Card
-import androidx.compose.material3.MaterialTheme
-import androidx.compose.material3.Surface
-import androidx.compose.material3.Text
-import androidx.compose.runtime.Composable
-import androidx.compose.ui.Modifier
-import androidx.compose.ui.layout.ContentScale
-import androidx.compose.ui.platform.LocalContext
-import androidx.compose.ui.res.painterResource
-import androidx.compose.ui.res.stringResource
-import androidx.compose.ui.tooling.preview.Preview
-import androidx.compose.foundation.layout.Row
-import androidx.compose.foundation.layout.Box
-import androidx.compose.foundation.verticalScroll
-import androidx.compose.ui.Alignment
-import androidx.compose.foundation.layout.Arrangement
-import androidx.compose.foundation.layout.size
+import androidx.compose.material3.ExperimentalMaterial3Api
 import androidx.compose.material3.Scaffold
-import androidx.compose.ui.unit.dp
-import com.example.menu_app.model.Menu
+import androidx.compose.runtime.Composable
+import androidx.compose.runtime.collectAsState
+import androidx.compose.runtime.getValue
+import androidx.compose.ui.platform.LocalContext
+import androidx.lifecycle.viewmodel.compose.viewModel
+import androidx.navigation.NavHostController
+import androidx.navigation.compose.NavHost
+import androidx.navigation.compose.composable
+import androidx.navigation.compose.currentBackStackEntryAsState
+import androidx.navigation.compose.rememberNavController
+import androidx.room.util.copy
+import com.example.menu_app.MenuAppScreen
 import com.example.menu_app.data.DataSource
+import com.example.menu_app.data.OrderItem
+import com.example.menu_app.ui.MenuAppBar
+import com.example.menu_app.ui.OrderSummaryScreen
+import com.example.menu_app.ui.OrderViewModel
+import com.example.menu_app.ui.StartScreen
 import com.example.menu_app.ui.theme.Menu_AppTheme
+import android.content.Intent
+import android.icu.text.NumberFormat
+import com.example.menu_app.data.OrderUiState
+
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
-        enableEdgeToEdge()
         setContent {
             Menu_AppTheme {
                 MenuApp()
@@ -45,67 +40,90 @@ class MainActivity : ComponentActivity() {
         }
     }
 }
-    @Composable
-    fun MenuApp(){
-        MenuList(
-            menuList = DataSource().loadMenu(),
-        )
-    }
-    @Composable
-    fun MenuList(menuList: List<Menu>, modifier: Modifier = Modifier){
-        LazyColumn(
-            modifier = modifier,
-            verticalArrangement = Arrangement.spacedBy(16.dp)
-        ) {
-            items(menuList) { menu ->
-                MenuCard(
-                    menu = menu
-                )
-            }
-        }
-    }
-    @Composable
-    fun MenuCard(menu: Menu, modifier: Modifier = Modifier){
-        Card(modifier = Modifier.padding(horizontal = 8.dp)) {
-            Row(
-                modifier = Modifier
-                    .padding(16.dp)
-                    .fillMaxWidth(),
-                verticalAlignment = Alignment.CenterVertically
-            ) {
-                Image(
-                    painter = painterResource(id = menu.imageResourceId),
-                    contentDescription = stringResource(id = menu.stringResourceId),
-                    modifier = Modifier
-                        .size(88.dp)
-                        .padding(end = 16.dp),
-                    contentScale = ContentScale.Crop
-                )
-                Column(modifier = Modifier.weight(1f),
-                    verticalArrangement = Arrangement.spacedBy(4.dp)
-                ) {
-                   Text(
-                       text = LocalContext.current.getString(menu.stringResourceId),
-                       style = MaterialTheme.typography.headlineSmall
-                   )
-                    Text(
-                        text = LocalContext.current.getString(menu.descriptionResourceId),
-                        style = MaterialTheme.typography.bodyLarge
-                    )
-                    Text(
-                        text = LocalContext.current.getString(menu.priceResourceId),
-                        style = MaterialTheme.typography.bodyMedium
-                    )
-                }
-            }
-        }
 
+@OptIn(ExperimentalMaterial3Api::class)
+@Composable
+fun MenuApp(
+    navController: NavHostController = rememberNavController()
+) {
+    val backStackEntry by navController.currentBackStackEntryAsState()
+    val currentScreen = MenuAppScreen.valueOf(
+        backStackEntry?.destination?.route ?: MenuAppScreen.Start.name
+    )
+    val context = LocalContext.current
+    val menuItems = DataSource.loadOrderItems(context)
+
+    Scaffold(
+        topBar = {
+            MenuAppBar(
+                currentScreenTitle = currentScreen.title,
+                canNavigateBack = navController.previousBackStackEntry != null,
+                navigateUp = { navController.navigateUp() }
+            )
+        }
+    ) { innerPadding ->
+        val orderViewModel: OrderViewModel = viewModel()
+        val orderUiState by orderViewModel.uiState.collectAsState()
+
+        NavHost(
+            navController = navController,
+            startDestination = MenuAppScreen.Start.name,
+            modifier = androidx.compose.ui.Modifier.padding(innerPadding) // Áp dụng padding từ Scaffold
+        ) {
+            composable(route = MenuAppScreen.Start.name) {
+                val orderUiState by orderViewModel.uiState.collectAsState()
+                StartScreen(
+                    menuItems = menuItems,
+                    orderUiState = orderUiState,
+                    orderViewModel = orderViewModel,
+                    onNextButtonClicked = { navController.navigate(MenuAppScreen.Summary.name) }
+                )
+            }
+
+            composable(route = MenuAppScreen.Summary.name) {
+                val orderUiState by orderViewModel.uiState.collectAsState()
+                OrderSummaryScreen(
+                    orderUiState = orderUiState,
+                    onCancelButtonClicked = {
+                        orderViewModel.resetOrder()
+                        navController.popBackStack(MenuAppScreen.Start.name, inclusive = false)
+                    },
+                    onPayButtonClicked = {
+                        shareOrder(context, orderUiState)
+                    },
+                    onQuantityChanged = { item: OrderItem, quantity: Int ->
+                        orderViewModel.updateItemQuantity(item, quantity)
+                    }
+                )
+            }
+        }
     }
-    @Preview
-    @Composable
-    private fun NguyenNgocPhu()
-    {
-        MenuCard(
-            menu = Menu(R.string.menu1, R.drawable.img_7675, R.string.price1, R.string.description1))
+}
+private fun shareOrder(context: Context, orderUiState: OrderUiState) {
+    val orderDetails = orderUiState.items.joinToString("\n") {
+        val formattedPrice = NumberFormat.getCurrencyInstance(java.util.Locale("vi", "VN")).format(it.price)
+        "- ${it.name} (x${it.quantity}): ${formattedPrice}"
     }
+    val formattedTotalPrice = NumberFormat.getCurrencyInstance(java.util.Locale("vi", "VN")).format(orderUiState.totalPrice)
+
+    val summary = context.getString(
+        R.string.order_details,
+        orderDetails,
+        formattedTotalPrice
+    )
+
+    val intent = Intent(Intent.ACTION_SEND).apply {
+        type = "text/plain"
+        putExtra(Intent.EXTRA_SUBJECT, context.getString(R.string.new_menu_order))
+        putExtra(Intent.EXTRA_TEXT, summary)
+    }
+
+    context.startActivity(
+        Intent.createChooser(
+            intent,
+            context.getString(R.string.share_order)
+        )
+    )
+}
+
 

@@ -1,5 +1,20 @@
 <resources>
     <string name="app_name">Menu App</string>
+
+    <string name="order_summary">Bill</string>
+
+    <string name="back_button">Back</string>
+    <string name="review_order">Review Order</string>
+    <string name="cancel">Cancel</string>
+    <string name="pay">Proceed to Payment</string>
+    <string name="increase_quantity">Increase quantity</string>
+    <string name="decrease_quantity">Decrease quantity</string>
+
+    <string name="choose_dish">Choose Dish</string>
+    <string name="item_price">$%.2f</string>
+    <string name="subtotal_price">Subtotal: $%.2f</string>
+    <string name="total_price">Total: $%.2f</string>
+
     <string name="menu1">TAMARIND SHRIMP</string>
     <string name="menu2">BEEF SALAD WITH SPROUTS</string>
     <string name="menu3">THAI HOT POT</string>
@@ -35,6 +50,15 @@
     <string name="price9">Price: 179,000 VNĐ/Per Serving</string>
     <string name="price10">Price: 99,000 VNĐ/Per Serving</string>
     <string name="price11">Price: 79,000 VNĐ/Per Serving</string>
+
+    <string name="share_order">Share Order</string>
+    <string name="new_menu_order">New order received from Menu App</string>
+
+    <string name="order_details">
+        Order Details:\n
+        %1$s\n\n
+        Total: %2$s
+    </string>
 
 
 </resources>
